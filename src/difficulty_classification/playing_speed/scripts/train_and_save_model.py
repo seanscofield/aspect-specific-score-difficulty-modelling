@@ -1,0 +1,45 @@
+import json
+from typing import Literal
+
+from src.difficulty_classification.playing_speed.util.data import loader as data_loader_util
+from src.difficulty_classification.playing_speed.util.model import train as model_training_util
+
+
+def load_json_ids(path):
+    with open(path) as f:
+        return set(json.load(f))
+
+def train_model(use_henle_rating=False, dataset: Literal['mkd', 'cipi', 'combined'] = 'mkd',
+                model_type : Literal['LinReg', 'LogReg', 'RF', 'GB'] = 'LR', save_to_disk=False):
+    feature_dataframe = data_loader_util.get_df(dataset=dataset)
+    feature_dataframe = feature_dataframe.loc[:, feature_dataframe.nunique() > 1]
+
+    mkd_ids_to_exclude = load_json_ids("../../../../resources/score_datasets/exclusions/exclude_mkd.json")
+    cipi_ids_to_exclude = load_json_ids("../../../../resources/score_datasets/exclusions/exclude_cipi.json")
+    combined_ids_to_exclude = mkd_ids_to_exclude | cipi_ids_to_exclude
+
+    # remove scores that are in our exclusion list
+    feature_dataframe = feature_dataframe[~feature_dataframe.index.astype(str).isin(combined_ids_to_exclude)]
+
+    # Dynamically select all remaining feature columns
+    feature_columns = feature_dataframe.columns.difference(
+        ['mkd_rating', 'henle_rating', 'id', 'title',
+         ]).dropna()
+
+    feature_columns = ['left_100', 'left_75', 'left_95', 'left_avg', 'left_var', 'right_100', 'right_25', 'right_5', 'right_50', 'right_75', 'right_95', 'right_avg', 'right_var']
+
+    # TODO: Use training ids if present
+    X_train = feature_dataframe[feature_columns]
+
+    if use_henle_rating:
+        y_train = feature_dataframe.loc[:, 'henle_rating']
+    elif dataset == "mkd":
+        y_train = feature_dataframe.loc[:, 'mkd_rating']
+    else:
+        raise Exception('Cannot have `use_henle_rating`=False and `dataset`!="mkd"')
+
+    model_training_util.train_model(X_train=X_train, y_train=y_train, model_type=model_type, save_to_disk=save_to_disk)
+
+
+if __name__ == '__main__':
+    train_model(use_henle_rating=True, dataset='combined', model_type ='XGB', save_to_disk=True)
