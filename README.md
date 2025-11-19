@@ -16,7 +16,9 @@ Each difficulty aspect's directory follows the same structure. Namely, they each
 2. A *util/* directory for python files containing functions that aren't meant to be **used by *other* python scripts** (rather than directly being run themselves).
 3. A *scripts/* directory for various python files that are meant to be directly run for some purpose. Often, these scripts import various functions from the *util/* directory in order to carry out their purpose.
 
-Perhaps the most relevant example of how this all works in practice is the `scripts/generate_features_csvs.py` file. When this python file is executed, it imports a function defined in one of the `utils/` files (the function can generate ML features from a MusicXML file) and uses this function to generate ML features for each of the MusicXML files in the CIPI and MKD data sets, and to create CSV files containing those features (these CSV files get stored in the `resources/` directory.
+There is also a `src/util.py` file that contains music21-related helper functions (which are leveraged throughout the repo).
+
+In any case, perhaps the most relevant example of how each aspect-specific difficulty classification works in practice is the `scripts/generate_features_csvs.py` file. When this python file is executed, it imports a function defined in one of the `utils/` files (the function can generate ML features from a MusicXML file) and uses this function to generate ML features for each of the MusicXML files in the CIPI and MKD data sets, and to create CSV files containing those features (these CSV files get stored in the `resources/` directory.
 
 ## How I Used The Various Scripts in Each `scripts/` Directory
 
@@ -31,4 +33,6 @@ For each of the difficulty aspects, I had a script for each of the following ste
 Within each of the difficulty aspect directories within `src/difficulty_classification/` (fingering, playing_speed, polyphony), there is a `util/features/extractor.py` file. This file contains a function called "get_features_from_score_file_path" that can be used to generate a pandas data frame containing the ML features for the specified MusicXML file.
 
 Ultimately, I realize that the structure of this repo is not super easy to follow. This is mainly due to my focusing on making things easier for myself to run rather than making things easier for others to run and to understand 😅. If nothing else, the extraction code described above can be leveraged on its own (and most of the rest of the code in this repo can be ignored).
+
+Lastly, for the record, I used PyCharm while working on this repo, which I found to be very helpful in terms of being able to easily run the various scripts/functions/etc. within this project directly from within the IDE.
 
