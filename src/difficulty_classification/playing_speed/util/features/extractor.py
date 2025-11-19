@@ -41,7 +41,7 @@ def get_ioi_lists(score):
 
     return ioi_data['left'], ioi_data['right']
 
-def get_playing_speeds_from_score_stream(score, hands=['right', 'left']):
+def get_features_from_score_stream(score, hands=['right', 'left']):
     percentiles = [5, 25, 50, 75, 95, 100]
     ioi_list_left, ioi_list_right = get_ioi_lists(score)
     ioi_list_dict = {'left': ioi_list_left, 'right': ioi_list_right}
@@ -100,8 +100,8 @@ def get_playing_speeds_from_score_stream(score, hands=['right', 'left']):
         'right_var'
     ])
 
-def get_playing_speed_from_score_file(input_score_file_path):
+def get_features_from_score_file_path(input_score_file_path):
     score = converter.parse(input_score_file_path)
     score = util.convert_simultaneous_notes_to_chords(score)
     score = util.expand_with_fallback(score)
-    return get_playing_speeds_from_score_stream(score)
+    return get_features_from_score_stream(score)

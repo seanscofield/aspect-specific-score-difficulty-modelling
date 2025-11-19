@@ -18,8 +18,8 @@ np.random.seed(random_seed)
 random.seed(random_seed)
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_seed)
 use_henle_rating = True
-dataset = 'combined'
-model_type = 'xgboost'  # must be 'random_forest' or 'xgboost'
+dataset = 'cipi'
+model_type = 'random_forest'  # must be 'random_forest' or 'xgboost'
 n_trials = 100
 min_features_to_select = 8
 

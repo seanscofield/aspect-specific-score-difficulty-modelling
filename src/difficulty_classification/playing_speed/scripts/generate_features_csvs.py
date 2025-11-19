@@ -46,7 +46,7 @@ def generate_features_file_mkd():
         )
 
         if os.path.exists(input_score_file_path):
-            feature_df = feature_extractor_util.get_playing_speed_from_score_file(input_score_file_path)
+            feature_df = feature_extractor_util.get_features_from_score_file_path(input_score_file_path)
             row = feature_df.iloc[0].to_dict()
             row['id'] = mkd_id
             rows.append(row)
@@ -99,7 +99,7 @@ def generate_features_file_cipi():
         if os.path.exists(file_path):
             try:
                 # Get precomputed features from extractor
-                feature_df = feature_extractor_util.get_playing_speed_from_score_file(file_path)
+                feature_df = feature_extractor_util.get_features_from_score_file_path(file_path)
                 row = feature_df.iloc[0].to_dict()
                 row['id'] = cipi_id
                 row['title'] = item['work_name']
@@ -147,5 +147,5 @@ def generate_features_file_cipi():
 
 
 if __name__ == '__main__':
-    # generate_features_file_mkd()
-    generate_features_file_cipi()
+    generate_features_file_mkd()
+    # generate_features_file_cipi()

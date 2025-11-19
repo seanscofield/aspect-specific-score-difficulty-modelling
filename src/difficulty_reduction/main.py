@@ -184,6 +184,10 @@ def find_most_difficult_fingering_notes(original_score, start_measure, num_measu
 
             util.copy_fingering_annotations(original_chunk_stream_padded, chunk_stream_padded)
 
+        if len(note_removal_values) == 0:
+            print(f'No notes found for {hand}-hand. Skipping that hand...')
+            continue
+
         max_value = max(map(lambda val: val[0], note_removal_values.values()))
         candidates = [
             item for item, (decrease, repl_element) in note_removal_values.items()
@@ -352,12 +356,12 @@ def reduce_score_difficulty(input_score_file_path, output_score_file_path,
     if already_has_fingering_annotations is False:
         score = util.update_fingerings_for_score(score)
 
-    # cur_fin_diff = get_fingering_prediction_from_model_with_stream(score, fingering_pipeline,
-    #                                                                discrete=False)[0]
+    cur_fin_diff = get_fingering_prediction_from_model_with_stream(score, fingering_pipeline,
+                                                                   discrete=False)[0]
 
     cur_ps_diff = get_playing_speed_prediction_from_model_with_stream(score, playing_speed_pipeline, discrete=False)[0]
-    # cur_poly_diff = get_polyphony_prediction_from_model_with_stream(score, polyphony_pipeline,
-    #                                                                 discrete=False)[0]
+    cur_poly_diff = get_polyphony_prediction_from_model_with_stream(score, polyphony_pipeline,
+                                                                    discrete=False)[0]
 
     print(f'Original fingering difficulty: {cur_fin_diff}')
     print(f'Original playing speed difficulty: {cur_ps_diff}')
@@ -585,15 +589,15 @@ if __name__ == '__main__':
     polyphony_pipeline = load_polyphony_pipeline(filepath=polyphony_pipeline_file_path)
     playing_speed_pipeline = load_playing_speed_pipeline(filepath=playing_speed_pipeline_file_path)
 
-    desired_fingering_henle_rating : Literal[1, 2, 3, 4, 5, 6, 7, 8, 9] = 5
+    desired_fingering_henle_rating : Literal[1, 2, 3, 4, 5, 6, 7, 8, 9] = 4
     desired_playing_speed_henle_rating : Literal[1, 2, 3, 4, 5, 6, 7, 8, 9] = 3
-    desired_polyphony_henle_rating : Literal[1, 2, 3, 4, 5, 6, 7, 8, 9] = 3
+    desired_polyphony_henle_rating : Literal[1, 2, 3, 4, 5, 6, 7, 8, 9] = 5
     input_score_file_path = os.path.join(os.path.dirname(__file__),
-                                         '../../resources/score_datasets/Mikrokosmos-difficulty/musicxml/152.xml')
+                                         '../../resources/score_datasets/Mikrokosmos-difficulty/musicxml/120.xml')
 
 
     input_score_file_path = os.path.join(os.path.dirname(__file__),
-                                         '../../resources/score_datasets/CIPI/scores/xmander_files/4170321.musicxml')
+                                         '../difficulty_classification/fingering/resources/datasets/cipi_scores_with_finger_annot_d0_M/x-348.xml')
 
     random_seed = 42  # This allows for reproducibility
     random_seed_str = ''

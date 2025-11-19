@@ -119,5 +119,5 @@ def generate_features_file_cipi():
 
 
 if __name__ == '__main__':
-    # generate_features_file_mkd()
+    generate_features_file_mkd()
     generate_features_file_cipi()

@@ -33,11 +33,31 @@ def accuracy_analysis(use_henle_rating=False, num_repeats=5,
         ['mkd_rating', 'henle_rating', 'id', 'title']
     ).dropna()
 
-    # combined 9-class rf
-    # feature_columns = ['left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'left_chord_5_ratio', 'left_chord_5_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_3_time_ratio', 'right_chord_4_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio', 'right_chord_5_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio']
+    # mkd 3-class rf
+    # feature_columns = ['left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_all_ratio',
+    #                    'left_chord_all_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio',
+    #                    'right_chord_3_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio']
+    #
+    # # mkd 3-class xgb
+    feature_columns = ['left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio']
+    #
+    # # mkd 9-class rf
+    # feature_columns = ['left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_3_time_ratio', 'right_chord_4_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio']
+    #
+    # # mkd 9-class xgb
+    # feature_columns = ['left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_3_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio']
 
-    # combined 9-class xgb
-    feature_columns = ['left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'left_chord_5_ratio', 'left_chord_5_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_time_ratio', 'right_chord_4_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio', 'right_chord_5_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio']
+    # cipi 9-class rf
+    # feature_columns = ['left_chord_2_ratio', 'left_chord_3_ratio', 'left_chord_4_time_ratio', 'left_chord_all_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_4_time_ratio', 'right_chord_all_time_ratio']
+
+    # cipi 9-class xgb
+    # feature_columns = ['left_chord_2_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio']
+
+    # # combined 9-class rf
+    # feature_columns = ['left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'left_chord_5_ratio', 'left_chord_5_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_3_time_ratio', 'right_chord_4_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio', 'right_chord_5_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio']
+    #
+    # # combined 9-class xgb
+    # feature_columns = ['left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'left_chord_5_ratio', 'left_chord_5_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_time_ratio', 'right_chord_4_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio', 'right_chord_5_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio']
 
     # select proper labels
     if use_henle_rating:
@@ -127,4 +147,4 @@ def accuracy_analysis(use_henle_rating=False, num_repeats=5,
 
 
 if __name__ == '__main__':
-    accuracy_analysis(use_henle_rating=True, num_repeats=1, dataset='combined', model_type='XGB')
+    accuracy_analysis(use_henle_rating=False, num_repeats=1, dataset='mkd', model_type='XGB')

@@ -10,13 +10,10 @@ def get_mkd_df():
     playing_speed_features_file_path = os.path.join(os.path.dirname(__file__), playing_speed_features_file_path)
     fingering_features_file_path = 'fingering/resources/datasets/fingering_features_mkd.csv'
     fingering_features_file_path = os.path.join(os.path.dirname(__file__), fingering_features_file_path)
-    misc_features_file_path = 'miscellaneous_features/resources/datasets/misc_features_mkd.csv'
-    misc_features_file_path = os.path.join(os.path.dirname(__file__), misc_features_file_path)
 
     df1 = pd.read_csv(fingering_features_file_path, sep=";", index_col='id')
     df2 = pd.read_csv(playing_speed_features_file_path, sep=";", index_col='id')
     df3 = pd.read_csv(polyphony_features_file_path, sep=";", index_col='id')
-    # df4 = pd.read_csv(misc_features_file_path, sep=";", index_col='id')
 
     # Define suffixes for overlapping columns
     suffix1 = "_fingering"  # Suffix for df1 columns
@@ -26,8 +23,6 @@ def get_mkd_df():
                          suffixes=(suffix1, suffix2)).dropna()
     df_merged = pd.merge(df_merged, df3, on=["id", "title", 'mkd_rating', 'henle_rating'], how="inner",
                          suffixes=(suffix1, suffix2)).dropna()
-    # df_merged = pd.merge(df_merged, df4, on=["id", "title", 'mkd_rating', 'henle_rating'], how="inner",
-    #                      suffixes=(suffix1, suffix2)).dropna()
     return df_merged
 
 def get_cipi_df():
@@ -37,13 +32,10 @@ def get_cipi_df():
     playing_speed_features_file_path = os.path.join(os.path.dirname(__file__), playing_speed_features_file_path)
     fingering_features_file_path = 'fingering/resources/datasets/fingering_features_cipi.csv'
     fingering_features_file_path = os.path.join(os.path.dirname(__file__), fingering_features_file_path)
-    misc_features_file_path = 'miscellaneous_features/resources/datasets/misc_features_cipi.csv'
-    misc_features_file_path = os.path.join(os.path.dirname(__file__), misc_features_file_path)
 
     df1 = pd.read_csv(fingering_features_file_path, sep="~", index_col='id')
     df2 = pd.read_csv(playing_speed_features_file_path, sep="~", index_col='id')
     df3 = pd.read_csv(polyphony_features_file_path, sep="~", index_col='id')
-    df4 = pd.read_csv(misc_features_file_path, sep="~", index_col='id')
 
     # Define suffixes for overlapping columns
     suffix1 = "_fingering"  # Suffix for df1 columns
@@ -53,8 +45,7 @@ def get_cipi_df():
                          suffixes=(suffix1, suffix2)).dropna()
     df_merged = pd.merge(df_merged, df3, on=["id", "title", 'henle_rating'], how="inner",
                          suffixes=(suffix1, suffix2)).dropna()
-    df_merged = pd.merge(df_merged, df4, on=["id", "title", 'henle_rating'], how="inner",
-                         suffixes=(suffix1, suffix2)).dropna()
+
     return df_merged
 
 def get_combined_df():

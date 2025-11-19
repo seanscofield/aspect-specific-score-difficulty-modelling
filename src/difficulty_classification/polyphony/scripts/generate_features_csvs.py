@@ -41,7 +41,7 @@ def generate_features_file_mkd():
         input_score_file_path = os.path.join(os.path.dirname(__file__), mkd_music_xml_folder, f'{mkd_id}.xml')
 
         if os.path.exists(input_score_file_path):
-            feature_df = feature_extractor_util.get_polyphony_from_score_file(input_score_file_path)
+            feature_df = feature_extractor_util.get_features_from_score_file(input_score_file_path)
 
             if feature_df is not None and not feature_df.empty:
                 # Assume the returned feature_df has one row with all necessary columns
@@ -100,7 +100,7 @@ def generate_features_file_cipi():
         print(f'Processing {cipi_id} with file path {file_path}...')
         if os.path.exists(file_path):
             try:
-                feature_df = feature_extractor_util.get_polyphony_from_score_file(file_path)
+                feature_df = feature_extractor_util.get_features_from_score_file_path(file_path)
 
                 if feature_df is not None and not feature_df.empty:
                     row = feature_df.iloc[0].to_dict()
@@ -155,5 +155,5 @@ def generate_features_file_cipi():
 
 
 if __name__ == '__main__':
-    # generate_features_file_mkd()
+    generate_features_file_mkd()
     generate_features_file_cipi()

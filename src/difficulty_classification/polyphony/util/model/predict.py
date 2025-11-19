@@ -28,11 +28,11 @@ def get_predictions_from_df(df, pipeline, discrete=True, use_henle_rating=False)
     return get_predictions_from_X(X, pipeline, discrete=discrete, use_henle_rating=use_henle_rating)
 
 def get_predictions_from_score_file(input_score_file_path, pipeline, discrete=True, use_henle_rating=False):
-    features_df = feature_extractor_util.get_polyphony_from_score_file(input_score_file_path)
+    features_df = feature_extractor_util.get_features_from_score_file_path(input_score_file_path)
     return get_predictions_from_df(features_df, pipeline, discrete=discrete, use_henle_rating=use_henle_rating)
 
 def get_prediction_from_score_stream(stream, pipeline, discrete=True, use_henle_rating=False):
-    features_df = feature_extractor_util.get_polyphony_from_score_stream(stream)
+    features_df = feature_extractor_util.get_features_from_score_stream(stream)
     return get_predictions_from_df(features_df, pipeline, discrete=discrete, use_henle_rating=use_henle_rating)
 
 

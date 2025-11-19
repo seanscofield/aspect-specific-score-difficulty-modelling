@@ -17,8 +17,8 @@ random_seed = 42  # hard-coded random state (for reproducibility)
 np.random.seed(random_seed)
 random.seed(random_seed)
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_seed)
-use_henle_rating = False
-dataset = 'mkd'
+use_henle_rating = True
+dataset = 'cipi'
 model_type = 'xgboost'  # must be 'random_forest' or 'xgboost'
 n_trials = 100
 min_features_to_select = 8

@@ -33,9 +33,27 @@ def accuracy_analysis(use_henle_rating=False, num_repeats=5,
         ['mkd_rating', 'henle_rating', 'id', 'title']
     ).dropna()
 
-    # combined 9-class rf
-    feature_columns = ['left_100', 'left_95', 'left_avg', 'left_var', 'right_100', 'right_5', 'right_avg', 'right_var']
+    # mkd 3-class rf
+    # feature_columns = ['left_100', 'left_5', 'left_avg', 'right_100', 'right_75', 'right_95', 'right_avg', 'right_var']
 
+    # # mkd 3-class xgb
+    feature_columns = ['left_100', 'left_25', 'left_5', 'left_50', 'left_75', 'left_95', 'left_avg', 'left_var', 'right_100', 'right_25', 'right_5', 'right_50', 'right_75', 'right_95', 'right_avg', 'right_var']
+    #
+    # # mkd 9-class rf
+    # feature_columns = ['left_5', 'left_50', 'left_95', 'left_avg', 'left_var', 'right_100', 'right_5', 'right_95', 'right_avg', 'right_var']
+    #
+    # # mkd 9-class xgb
+    # feature_columns = ['left_95', 'left_avg', 'left_var', 'right_100', 'right_5', 'right_75', 'right_avg', 'right_var']
+    #
+    # # cipi 9-class rf
+    # feature_columns = ['left_100', 'left_75', 'left_avg', 'left_var', 'right_100', 'right_5', 'right_avg', 'right_var']
+    #
+    # # cipi 9-class xgb
+    # feature_columns = ['left_100', 'left_50', 'left_75', 'left_95', 'left_avg', 'left_var', 'right_100', 'right_25', 'right_5', 'right_50', 'right_75', 'right_95', 'right_avg', 'right_var']
+    #
+    # # combined 9-class rf
+    # # feature_columns = ['left_100', 'left_95', 'left_avg', 'left_var', 'right_100', 'right_5', 'right_avg', 'right_var']
+    #
     # combined 9-class xgb
     feature_columns = ['left_100', 'left_75', 'left_95', 'left_avg', 'left_var', 'right_100', 'right_25', 'right_5', 'right_50', 'right_75', 'right_95', 'right_avg', 'right_var']
 

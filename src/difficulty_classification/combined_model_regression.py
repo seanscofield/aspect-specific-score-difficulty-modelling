@@ -10,7 +10,6 @@ from xgboost import XGBRegressor, XGBClassifier
 import xgbordinal as xgbo
 
 import data_loader_util
-# from src.difficulty_classification.playing_speed.util.data import loader as data_loader_util
 
 
 def load_json_ids(path):
@@ -35,8 +34,29 @@ def accuracy_analysis(use_henle_rating=False, num_repeats=5,
         ['mkd_rating', 'henle_rating', 'id', 'title']
     ).dropna()
 
-    # mkd 3-class xgb
-    # feature_columns = ['left_100_speed', 'left_avg_fingering', 'right_100_speed', 'right_75_speed', 'right_95_speed', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio', 'right_var_speed']
+    # mkd 3-class rf
+    feature_columns = ['left_100_fingering', 'left_100_speed', 'left_avg_fingering', 'left_chord_all_ratio', 'right_95_speed', 'right_chord_2_ratio', 'right_chord_all_ratio', 'right_var_speed']
+
+    # # mkd 3-class xgb
+    feature_columns = ['left_100_fingering', 'left_100_speed', 'left_25_speed', 'left_50_fingering', 'left_50_speed', 'left_5_speed', 'left_95_speed', 'left_avg_fingering', 'left_avg_speed', 'left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_time_ratio', 'left_chord_all_ratio', 'left_var_fingering', 'left_var_speed', 'right_100_fingering', 'right_100_speed', 'right_25_speed', 'right_5_speed', 'right_75_fingering', 'right_avg_fingering', 'right_avg_speed', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio', 'right_var_speed']
+    #
+    # # mkd 9-class rf
+    # feature_columns = ['left_100_fingering', 'left_100_speed', 'left_25_speed', 'left_50_speed', 'left_5_speed', 'left_95_fingering', 'left_95_speed', 'left_avg_fingering', 'left_avg_speed', 'left_chord_2_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'left_var_speed', 'right_100_fingering', 'right_100_speed', 'right_50_fingering', 'right_50_speed', 'right_5_speed', 'right_75_fingering', 'right_75_speed', 'right_95_speed', 'right_avg_fingering', 'right_avg_speed', 'right_chord_2_ratio', 'right_chord_3_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio', 'right_var_fingering', 'right_var_speed']
+    #
+    # # mkd 9-class xgb
+    # feature_columns = ['left_100_fingering', 'left_100_speed', 'left_25_speed', 'left_50_speed', 'left_5_speed', 'left_75_fingering', 'left_95_fingering', 'left_95_speed', 'left_avg_fingering', 'left_avg_speed', 'left_chord_2_ratio', 'left_chord_3_ratio', 'left_chord_all_ratio', 'left_var_speed', 'right_100_fingering', 'right_100_speed', 'right_25_speed', 'right_50_fingering', 'right_50_speed', 'right_5_speed', 'right_75_fingering', 'right_95_fingering', 'right_95_speed', 'right_avg_fingering', 'right_avg_speed', 'right_chord_2_ratio', 'right_chord_3_ratio', 'right_chord_3_time_ratio', 'right_chord_all_time_ratio', 'right_var_fingering', 'right_var_speed']
+    #
+    # # cipi 9-class rf
+    # feature_columns = ['accidental_ratio', 'left_100_fingering', 'left_100_speed', 'left_50_speed', 'left_75_speed', 'left_avg_fingering', 'left_avg_speed', 'left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_4_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'left_var_fingering', 'right_100_fingering', 'right_100_speed', 'right_25_speed', 'right_50_speed', 'right_5_speed', 'right_75_speed', 'right_avg_fingering', 'right_avg_speed', 'right_chord_2_ratio', 'right_chord_4_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio', 'sharp_ratio']
+    #
+    # # cipi 9-class xgb
+    # feature_columns = ['accidental_ratio', 'flat_ratio', 'left_100_fingering', 'left_100_speed', 'left_25_fingering', 'left_25_speed', 'left_50_fingering', 'left_50_speed', 'left_5_fingering', 'left_5_speed', 'left_75_fingering', 'left_75_speed', 'left_95_fingering', 'left_95_speed', 'left_avg_fingering', 'left_avg_speed', 'left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'left_chord_5_ratio', 'left_chord_5_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'left_var_fingering', 'left_var_speed', 'num_accidentals_in_signature', 'right_100_fingering', 'right_100_speed', 'right_25_fingering', 'right_25_speed', 'right_50_fingering', 'right_50_speed', 'right_5_speed', 'right_75_fingering', 'right_75_speed', 'right_95_fingering', 'right_95_speed', 'right_avg_fingering', 'right_avg_speed', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_3_time_ratio', 'right_chord_4_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio', 'right_chord_5_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio', 'right_var_fingering', 'right_var_speed', 'sharp_ratio']
+    #
+    # # combined 9-class rf
+    # # feature_columns = ['accidental_ratio', 'flat_ratio', 'left_100_fingering', 'left_100_speed', 'left_25_fingering', 'left_25_speed', 'left_50_fingering', 'left_50_speed', 'left_5_fingering', 'left_5_speed', 'left_75_fingering', 'left_75_speed', 'left_95_fingering', 'left_95_speed', 'left_avg_fingering', 'left_avg_speed', 'left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'left_chord_5_ratio', 'left_chord_5_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'left_var_fingering', 'left_var_speed', 'num_accidentals_in_signature', 'right_100_fingering', 'right_100_speed', 'right_25_fingering', 'right_25_speed', 'right_50_fingering', 'right_50_speed', 'right_5_fingering', 'right_5_speed', 'right_75_fingering', 'right_75_speed', 'right_95_fingering', 'right_95_speed', 'right_avg_fingering', 'right_avg_speed', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_3_time_ratio', 'right_chord_4_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio', 'right_chord_5_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio', 'right_var_fingering', 'right_var_speed', 'sharp_ratio']
+    #
+    # # combined 9-class xgb
+    # # feature_columns = ['accidental_ratio', 'left_100_fingering', 'left_100_speed', 'left_25_speed', 'left_50_fingering', 'left_50_speed', 'left_5_speed', 'left_75_fingering', 'left_75_speed', 'left_95_fingering', 'left_95_speed', 'left_avg_fingering', 'left_avg_speed', 'left_chord_2_ratio', 'left_chord_2_time_ratio', 'left_chord_3_ratio', 'left_chord_3_time_ratio', 'left_chord_4_ratio', 'left_chord_4_time_ratio', 'left_chord_5_ratio', 'left_chord_5_time_ratio', 'left_chord_all_ratio', 'left_chord_all_time_ratio', 'left_var_fingering', 'num_accidentals_in_signature', 'right_100_fingering', 'right_100_speed', 'right_25_fingering', 'right_25_speed', 'right_50_fingering', 'right_50_speed', 'right_5_speed', 'right_75_fingering', 'right_75_speed', 'right_95_fingering', 'right_95_speed', 'right_avg_fingering', 'right_avg_speed', 'right_chord_2_ratio', 'right_chord_2_time_ratio', 'right_chord_3_ratio', 'right_chord_3_time_ratio', 'right_chord_4_ratio', 'right_chord_4_time_ratio', 'right_chord_5_ratio', 'right_chord_5_time_ratio', 'right_chord_all_ratio', 'right_chord_all_time_ratio', 'right_var_fingering', 'right_var_speed', 'sharp_ratio']
 
     # select proper labels
     if use_henle_rating:
@@ -82,28 +102,84 @@ def accuracy_analysis(use_henle_rating=False, num_repeats=5,
         y_train = y.drop(y_test.index)
 
         if model_type == 'RF':
-            # 3-class MKD optimal params (OLD)
+            # mkd 3-class
             model = RandomForestRegressor(
-                # n_estimators=214,
-                # max_depth=13,
-                # min_samples_split=4,
-                # min_samples_leaf=2,
+                n_estimators=870,
+                max_depth=7,
+                min_samples_split=5,
+                min_samples_leaf=2,
                 random_state=42
             )
+
+            # # mkd 9-class
+            # model = RandomForestRegressor(
+            #     n_estimators=590,
+            #     max_depth=10,
+            #     min_samples_split=2,
+            #     min_samples_leaf=1,
+            #     random_state=42
+            # )
+            #
+            # # cipi 9-class
+            # model = RandomForestRegressor(
+            #     n_estimators=126,
+            #     max_depth=19,
+            #     min_samples_split=6,
+            #     min_samples_leaf=2,
+            #     random_state=42
+            # )
+
+            # combined 9-class
+            # model = RandomForestRegressor(
+            #     n_estimators=139,
+            #     max_depth=12,
+            #     min_samples_split=2,
+            #     min_samples_leaf=1,
+            #     random_state=42
+            # )
 
             model.fit(X_train, y_train)
             y_pred = model.predict(X_test)
         elif model_type == 'XGB':
             # mkd 3-class
             model = XGBRegressor(
-                # n_estimators=487,
-                # max_depth=12,
-                # learning_rate=0.012357273185683682,
-                # subsample=0.7741390778136532,
-                # colsample_bytree=0.5596568104139933,
-                # random_state=42,
-                objective='reg:absoluteerror'
+                n_estimators=114,
+                max_depth=12,
+                learning_rate=0.2955193058612555,
+                subsample=0.9002681906249006,
+                colsample_bytree=0.601136295770664,
+                random_state=42,
             )
+
+            # # mkd 9-class
+            # model = XGBRegressor(
+            #     n_estimators=701,
+            #     max_depth=5,
+            #     learning_rate=0.29968470348252874,
+            #     subsample=0.8098704915577326,
+            #     colsample_bytree=0.9126292392652401,
+            #     random_state=42,
+            # )
+
+            # cipi 9-class
+            # model = XGBRegressor(
+            #     n_estimators=813,
+            #     max_depth=4,
+            #     learning_rate=0.035273531113813476,
+            #     subsample=0.8145144327649994,
+            #     colsample_bytree=0.5494567413680317,
+            #     random_state=42,
+            # )
+
+            # combined 9-class
+            # model = XGBRegressor(
+            #     n_estimators=820,
+            #     max_depth=6,
+            #     learning_rate=0.052868022893751365,
+            #     subsample=0.7847187050396487,
+            #     colsample_bytree=0.8616416247501628,
+            #     random_state=42,
+            # )
             model.fit(X_train, y_train)
             y_pred = model.predict(X_test)
         elif model_type == 'XGBClassifier':
@@ -139,11 +215,11 @@ def accuracy_analysis(use_henle_rating=False, num_repeats=5,
         else:
             raise Exception('`model_type` must be "LR", "GB", or "RF"!')
 
-        # Convert floating-point predictions to integers in range 1-9
+        # convert floating-point predictions to integers in range 1-9
         y_pred = np.round(y_pred).astype(int)  # Round to nearest integer
 
         if use_henle_rating:
-            y_pred = np.clip(y_pred, 1, 9)  # Ensure values stay within [1, 9]
+            y_pred = np.clip(y_pred, 1, 9)  # ensure values stay within [1, 9]
         else:
             y_pred = np.clip(y_pred, 0, 2)
 
@@ -191,4 +267,4 @@ def accuracy_analysis(use_henle_rating=False, num_repeats=5,
 
 
 if __name__ == '__main__':
-    accuracy_analysis(use_henle_rating=False, num_repeats=1, dataset='mkd', model_type='XGBo')
+    accuracy_analysis(use_henle_rating=False, num_repeats=1, dataset='mkd', model_type='XGB')

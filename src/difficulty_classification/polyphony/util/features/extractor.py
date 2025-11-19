@@ -6,7 +6,7 @@ import pandas as pd
 from src import util
 
 
-def get_polyphony_from_score_stream(score_stream):
+def get_features_from_score_stream(score_stream):
     polyphony_data = {'right': {}, 'left': {}}
     hand_offsets = {'right': [], 'left': []}
     hand_notes_info = {'right': [], 'left': []}
@@ -81,8 +81,8 @@ def get_polyphony_from_score_stream(score_stream):
     return pd.DataFrame([data])
 
 
-def get_polyphony_from_score_file(input_score_file_path):
+def get_features_from_score_file_path(input_score_file_path):
     score = converter.parse(input_score_file_path)
     score = util.convert_simultaneous_notes_to_chords(score)
     score = util.expand_with_fallback(score)
-    return get_polyphony_from_score_stream(score)
+    return get_features_from_score_stream(score)
